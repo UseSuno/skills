@@ -15,8 +15,17 @@ Suno connector; `export.py` (in this skill's folder) builds the file from the re
 
 ## 0. Before you start
 
-- This needs the Suno connector (Suno MCP) and the ability to run Python and save files. If the Suno tools are not
-  available, tell the user to connect the Suno connector in their AI app's settings and start a new chat, and stop.
+- This needs the Suno connector (Suno MCP) and the ability to run Python and save files.
+- If the Suno tools (`account-me`, `library-list`) are not available, set up the connector first. It is Suno's
+  official MCP server at `https://api.suno.com/mcp` (in beta: the user's Suno account must have been approved for it).
+  No API key and no other download is needed.
+  - If you can add MCP servers yourself (Claude Code: `claude mcp add --transport http suno https://api.suno.com/mcp`;
+    other coding agents: their own "add an HTTP MCP server" setting), add it, then ask the user to sign in to Suno and
+    approve it (Claude Code: run `/mcp`), and continue once the Suno tools work. A new session may be needed.
+  - Otherwise (Claude on the web or desktop, ChatGPT and other chat apps), tell the user: open the app's connector
+    settings (Claude: Customize › Connectors › + › Add custom connector), name it Suno, enter
+    `https://api.suno.com/mcp`, sign in to Suno and approve, then start a new chat and ask again. Then stop.
+  - Do not use third-party "Suno MCP" servers or API keys.
 - Reply in the user's language.
 
 ## 1. Profile

@@ -1,4 +1,4 @@
-# python3 test/skill_export_check.py : export.py against a simulated Suno library read the ways SKILL.md describes (made-up songs only)
+# python3 tests/skill_export_check.py : export.py against a simulated Suno library read the ways SKILL.md describes (made-up songs only)
 import base64, datetime as dt, json, os, random, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); SCRIPT = os.path.join(HERE, '..', 'agent-skill', 'year-in-sound', 'export.py')
 for alt in (('..', 'year-in-sound'), ('..', 'skills', 'year-in-sound')):   # also run from the skill's GitHub repo (tests/)
